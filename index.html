@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Serpientes Mascota</title>
+
+    <!-- Color de la app -->
+    <meta name="theme-color" content="#2e7d32">
+
+    <!-- Meta etiquetas para Apple -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="ico/apple-touch-icon.png">
+
+    <!-- Iconos -->
+    <link rel="icon" type="image/x-icon" href="ico/favicon.ico?v=2">
+    <link rel="shortcut icon" href="ico/favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon_32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="ico/favicon_16.png?v=2">
+
+    <!-- Configuración general de la PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Versión de estilos: css/v10.css (serpientes) o css/v11.css (básico) -->
+    <link rel="stylesheet" href="css/v11.css?v=21">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div id="logo">
+                <h1>Serpientes Mascota</h1>
+            </div>
+            <div id="menu">
+                <ul>
+                    <li>
+                        <a href="#main-header">Inicio</a>
+                    </li>
+                    <li>
+                        <a href="#services">Especies</a>
+                    </li>
+                    <li>
+                        <a href="#videos">Videos</a>
+                    </li>
+                    <li>
+                        <a href="#footer">Contacto</a>
+                    </li>
+                </ul>
+            </div> <!--end menu -->
+        </div><!-- end container-->
+    </header>
+    <div class="clearfix"></div>
+
+    <div id="slider">
+        <div class="container">
+            <h2>Las mejores serpientes para tener como mascota</h2>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h2 class="subheader">Especies</h2>
+
+            <div class="service">
+                <img src="img/2.png" alt="Serpiente maicera">
+                <h3>Serpiente Maicera (Corn Snake)</h3>
+                <p>
+                    La serpiente maicera es una de las especies más recomendadas
+                    para principiantes gracias a su carácter tranquilo y su fácil
+                    manejo. Originaria de Norteamérica, destaca por sus vistosos
+                    patrones de color que van del naranja al rojo. Es de tamaño
+                    mediano, longeva y se adapta muy bien al cautiverio, lo que la
+                    convierte en una mascota ideal tanto para novatos como para
+                    criadores experimentados.
+                </p>
+            </div>
+
+            <div class="service">
+                <img src="img/1.png" alt="Serpiente nariz de cerdo">
+                <h3>Serpiente Nariz de Cerdo (Hognose)</h3>
+                <p>
+                    Conocida por su hocico respingado que usa para excavar en la
+                    arena, la serpiente nariz de cerdo es famosa por su
+                    personalidad curiosa y sus llamativas "actuaciones" de defensa,
+                    como fingir estar muerta. Es una especie de tamaño pequeño,
+                    dócil y de fácil cuidado, muy popular entre los aficionados a
+                    los reptiles por su comportamiento peculiar y entrañable.
+                </p>
+            </div>
+
+            <div class="service">
+                <img src="img/3.png" alt="Pitón bola">
+                <h3>Pitón Bola (Ball Python)</h3>
+                <p>
+                    La pitón bola es una de las serpientes más populares como
+                    mascota debido a su temperamento calmado y su tamaño manejable.
+                    Debe su nombre a la costumbre de enrollarse en forma de bola
+                    cuando se siente amenazada. Existe una enorme variedad de
+                    morfos y colores gracias a la cría selectiva, lo que la hace
+                    muy atractiva para los coleccionistas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="videos">
+        <div class="container">
+            <h2 class="subheader">Videos</h2>
+
+            <!-- Notificaciones push: avisa cuando se publica un video nuevo (js/notificaciones.js) -->
+            <div id="notificaciones">
+                <p>¿Quieres enterarte cuando se publique un video nuevo?</p>
+                <button type="button" id="btn-notificaciones"><i class="fa-regular fa-bell"></i> Activar notificaciones</button>
+                <p id="notif-estado" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/ygW4ycZmTh0" title="Video de YouTube" loading="lazy" allowfullscreen></iframe>
+                <p>
+                    ¿Cuánto cuesta mantener una serpiente del maíz? Un repaso a los gastos reales de tener esta serpiente como mascota: terrario, alimentación y cuidados.
+                </p>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/Pq6EdQZOGEU" title="Video de YouTube" loading="lazy" allowfullscreen></iframe>
+                <p>
+                    5 curiosidades de la serpiente del maíz que casi nadie sabe: datos sorprendentes sobre esta popular mascota exótica.
+                </p>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/hyT4q0mCR80" title="Video de YouTube" loading="lazy" allowfullscreen></iframe>
+                <p>
+                    Todos los stands de ANIMALIA 2025 en un solo video: recorre la convención de animales exóticos más grande, con serpientes, reptiles y mucho más.
+                </p>
+            </div>
+
+            <!-- Los videos subidos se publican aquí, debajo de los demás (js/videos.js) -->
+
+            <!-- Formulario para subir videos (se guarda en la base de datos en línea y notifica a los suscritos) -->
+            <form id="video-form" novalidate>
+                <h3 class="form-title">Subir un video</h3>
+
+                <div class="form-field">
+                    <label for="vf-link">Link del video</label>
+                    <input type="url" id="vf-link" name="link" maxlength="500" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." required>
+                </div>
+
+                <div class="form-field">
+                    <label for="vf-descripcion">Descripción</label>
+                    <textarea id="vf-descripcion" name="descripcion" rows="3" maxlength="1000" placeholder="¿De qué trata el video?" required></textarea>
+                </div>
+
+                <button type="submit" id="vf-subir"><i class="fa-solid fa-upload"></i> Subir</button>
+                <p id="vf-estado" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+    <footer id="footer">
+        <div class="container">
+            <h2 class="subheader">Contacto</h2>
+
+            <!-- Formulario de contacto (se guarda en la base de datos en línea) -->
+            <form id="contact-form" novalidate>
+                <h3 class="form-title">O escríbeme aquí</h3>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="cf-nombre">Nombre</label>
+                        <input type="text" id="cf-nombre" name="nombre" maxlength="100" autocomplete="name" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cf-email">Correo electrónico</label>
+                        <input type="email" id="cf-email" name="email" maxlength="150" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cf-telefono">Teléfono <span class="opcional">(opcional)</span></label>
+                        <input type="tel" id="cf-telefono" name="telefono" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="Ej. 772 123 4567">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cf-asunto">Asunto</label>
+                        <input type="text" id="cf-asunto" name="asunto" maxlength="150" placeholder="¿Sobre qué quieres hablar?" required>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label for="cf-mensaje">Mensaje</label>
+                        <textarea id="cf-mensaje" name="mensaje" rows="5" maxlength="2000" placeholder="Escribe tu mensaje..." required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" id="cf-enviar">Enviar mensaje</button>
+                <p id="cf-estado" role="status" aria-live="polite"></p>
+            </form>
+
+            <p>Envíame un mensaje en mis redes sociales :) </p>
+            <ul id="networks">
+                <li>
+                    <a href="#">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+            <div class="clearfix"></div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/config.js?v=21"></script>
+    <script src="js/contacto.js?v=21"></script>
+    <script src="js/videos.js?v=21"></script>
+    <script src="js/notificaciones.js?v=21"></script>
+    <script src="main.js?v=21"></script>
+</body>
+</html>

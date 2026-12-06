@@ -1,0 +1,261 @@
+/* ===== VERSIÓN 10: estilo de serpientes (selva, escamas y naranja) ===== */
+/* ===== GENERAL ===== */
+:root{
+    --selva: #1f3a2b;   /* verde oscuro */
+    --musgo: #4f7d4a;   /* verde medio */
+    --arena: #f5f0e4;   /* fondo claro */
+    --maiz: #d9822b;    /* naranja serpiente del maíz */
+    --texto: #2b2b2b;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+}
+
+body{ background: var(--arena); color: var(--texto); }
+
+.container{ width: 85%; margin: 0 auto; }
+.clearfix{ clear: both; }
+
+/* Patrón de escamas reutilizable */
+#slider, #footer{
+    background-color: var(--selva);
+    background-image:
+        radial-gradient(circle at 50% 0, transparent 55%, rgba(255,255,255,0.05) 56%, rgba(255,255,255,0.05) 62%, transparent 63%),
+        radial-gradient(circle at 50% 0, transparent 55%, rgba(255,255,255,0.05) 56%, rgba(255,255,255,0.05) 62%, transparent 63%);
+    background-size: 44px 22px;
+    background-position: 0 0, 22px 11px;
+}
+
+/* ===== ENCABEZADO ===== */
+#main-header{
+    min-height: 90px;
+    padding: 20px 0;
+    background: var(--arena);
+    border-bottom: 4px solid var(--maiz);
+}
+
+#main-header .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#logo{ width: 63%; color: var(--selva); }
+#logo h1{ font-size: 30px; letter-spacing: 1px; }
+#logo h1::before{ content: "🐍 "; }
+
+#menu{ width: 380px; }
+#menu ul{ display: flex; justify-content: center; flex-wrap: wrap; list-style: none; }
+#menu li{ margin: 0 15px; }
+#menu a{ color: var(--selva); font-weight: bold; border-bottom: 2px solid transparent; transition: 200ms; }
+#menu a:hover{ color: var(--maiz); border-color: var(--maiz); }
+
+/* ===== SLIDER ===== */
+#slider{
+    height: 360px;
+    display: flex;
+    align-items: center;
+}
+
+#slider h2{
+    font-size: 40px;
+    text-align: center;
+    color: var(--arena);
+    line-height: 1.3;
+}
+
+#slider h2::after{
+    content: "";
+    display: block;
+    width: 120px;
+    height: 6px;
+    margin: 18px auto 0;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--maiz) 0 20px, #8b2e16 20px 30px, #f2d39b 30px 40px);
+}
+
+/* ===== ESPECIES Y VIDEOS ===== */
+.subheader{
+    font-size: 32px;
+    color: var(--selva);
+    text-align: center;
+    margin: 45px 0 25px;
+}
+
+.subheader::after{
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--maiz);
+}
+
+#services .container,
+#videos .container{ display: flow-root; }
+
+.service, .video-item{
+    width: 31.33%;
+    margin: 20px 1% 0;
+    float: left;
+    padding: 25px 15px;
+    text-align: center;
+    background: white;
+    border-radius: 14px;
+    border-top: 5px solid var(--musgo);
+    box-shadow: 0 4px 12px rgba(31,58,43,0.1);
+}
+
+.service img{ height: 70px; max-width: 100%; object-fit: contain; margin-bottom: 15px; }
+.service h3{ margin-bottom: 10px; color: var(--musgo); }
+
+.service p, .video-item p{
+    color: #555;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.video-item iframe{ width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 8px; margin-bottom: 12px; }
+
+/* ===== FOOTER ===== */
+#footer{
+    padding: 5px 0 40px;
+    margin-top: 50px;
+    text-align: center;
+    color: var(--arena);
+}
+
+#footer .subheader{ color: var(--arena); }
+
+#networks{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px auto;
+    list-style: none;
+}
+
+#networks li{ transition: 300ms; }
+#networks li:hover{ transform: scale(1.15); }
+#networks a{ display: block; color: var(--arena); font-size: 28px; }
+#networks a:hover{ color: var(--maiz); }
+
+/* ===== FORMULARIO DE CONTACTO ===== */
+#contact-form{
+    max-width: 760px;
+    margin: 30px auto 0;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    text-align: left;
+}
+
+#contact-form + p{ margin-top: 35px; }
+
+.form-title{ font-size: 24px; text-align: center; margin-bottom: 25px; }
+
+.form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+}
+
+.form-field-full{ grid-column: 1 / -1; }
+
+#contact-form label{ display: block; margin-bottom: 6px; font-size: 15px; }
+#contact-form .opcional{ font-size: 13px; opacity: 0.7; }
+
+#contact-form input,
+#contact-form textarea{
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px; /* 16px evita el zoom automático en iPhone */
+    color: var(--texto);
+    background: var(--arena);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 200ms;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus{ border-color: var(--maiz); }
+
+#contact-form button{
+    display: block;
+    margin: 25px auto 0;
+    padding: 13px 40px;
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+    background: var(--maiz);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 200ms;
+}
+
+#contact-form button:hover{ background: #c06d1c; transform: translateY(-2px); }
+#contact-form button:disabled{ opacity: 0.6; cursor: not-allowed; transform: none; }
+
+#cf-estado{ min-height: 24px; margin-top: 15px; text-align: center; font-size: 15px; }
+#cf-estado.ok{ color: #9be08f; }
+#cf-estado.error{ color: #ffb38a; }
+#cf-estado.info{ color: #ddd; }
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 1225px){
+    .container{ width: 95%; }
+}
+
+@media (max-width: 1085px){
+    #main-header{ min-height: 70px; }
+    #logo h1{ font-size: 25px; }
+}
+
+/* Tablet */
+@media (max-width: 999px){
+    #main-header .container{ flex-direction: column; }
+    #logo{ width: 100%; text-align: center; }
+    #menu{ max-width: 100%; }
+    #slider{ height: 200px; }
+    #slider h2{ font-size: 30px; }
+
+    #contact-form{ max-width: 620px; padding: 25px; }
+    .form-title{ font-size: 22px; }
+    .form-grid{ gap: 16px; }
+}
+
+@media (max-width: 700px){
+    .service, .video-item{ width: 90%; float: none; margin: 20px auto 25px; }
+}
+
+/* Móvil */
+@media (max-width: 600px){
+    #contact-form{ padding: 20px 15px; }
+    .form-title{ font-size: 20px; margin-bottom: 18px; }
+    .form-grid{ grid-template-columns: 1fr; gap: 14px; }
+    #contact-form input,
+    #contact-form textarea{ padding: 11px 12px; }
+    #contact-form button{ width: 100%; padding: 14px; }
+}
+
+@media (max-width: 460px){
+    #slider h2{ font-size: 25px; }
+    #networks a{ font-size: 24px; }
+}
+
+@media (max-width: 377px){
+    #menu{ width: 100%; }
+    #menu li{ margin: 0 4%; }
+    #slider h2{ font-size: 22px; }
+}

@@ -1,0 +1,394 @@
+/* #####################################################################
+   VERSIÓN 11 - ESTILOS BÁSICOS (responsivo con 3 pantallas)
+   Proyecto: Serpientes Mascota (PWA)
+   Autor: Angel Jovani Benitez Mezquite
+
+   CÓMO ESTÁ ORGANIZADO ESTE ARCHIVO
+   ---------------------------------------------------------------------
+   PARTE 0. Estilos BASE: lo que es igual en las 3 pantallas.
+   PARTE 1. Pantalla ESCRITORIO  ->  1000px o más        -> verde
+   PARTE 2. Pantalla TABLET      ->  de 601px a 999px    -> azul
+   PARTE 3. Pantalla MÓVIL       ->  600px o menos       -> naranja
+
+   Las 3 media queries NO se enciman: en cada ancho solo se aplica UNA.
+   Por eso cada pantalla tiene su propio bloque completo y en el mismo
+   orden: a) color, b) encabezado, c) slider, d) especies y videos,
+   e) formulario, f) formulario de videos.
+
+   IDEA PRINCIPAL: LA VARIABLE --color-pantalla
+   ---------------------------------------------------------------------
+   Todo lo que lleva color (borde del encabezado, título, slider, borde
+   del formulario y botón) usa var(--color-pantalla). Cada media query
+   solo cambia el valor de esa variable y toda la página cambia de color.
+
+   CONTRASTE (accesibilidad WCAG, mínimo 4.5:1 con texto blanco)
+     Verde   #2e7d32 -> 5.1:1  OK
+     Azul    #1565c0 -> 5.8:1  OK
+     Naranja #c84300 -> 4.9:1  OK
+   ##################################################################### */
+
+
+/* #####################################################################
+   PARTE 0. ESTILOS BASE (aplican en TODAS las pantallas)
+   Aquí NO van tamaños que cambien entre pantallas; esos van en las
+   partes 1, 2 y 3.
+   ##################################################################### */
+
+/* ---------- Variables ---------- */
+:root{
+    --color-pantalla: #2e7d32;   /* valor por defecto; cada pantalla lo cambia */
+    --texto: #222;
+    --gris-footer: #333;
+    --gris-formulario: #3a3a3a;
+}
+
+/* ---------- Reset ---------- */
+/* Quita márgenes del navegador y hace que el padding no agrande las cajas */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{ background: white; color: var(--texto); }
+a{ text-decoration: none; }
+
+.container{ margin: 0 auto; }
+.clearfix{ clear: both; }
+
+/* ---------- Encabezado ---------- */
+#main-header{ padding: 20px 0; border-bottom: 3px solid var(--color-pantalla); }
+
+/* Logo a la izquierda y menú a la derecha (flexbox) */
+#main-header .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#logo h1{ color: var(--color-pantalla); }
+
+#menu ul{ display: flex; flex-wrap: wrap; justify-content: center; list-style: none; }
+#menu a{ color: var(--texto); }
+#menu a:hover{ color: var(--color-pantalla); text-decoration: underline; }
+
+/* ---------- Slider ---------- */
+#slider{
+    display: flex;
+    align-items: center;   /* centra el título verticalmente */
+    background: var(--color-pantalla);
+}
+
+#slider h2{ text-align: center; color: white; }
+
+/* ---------- Especies y videos ---------- */
+.subheader{
+    font-size: 30px;
+    text-align: center;
+    margin: 40px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Flexbox con wrap acomoda las tarjetas en filas parejas.
+   (Antes eran float: si una tarjeta era más alta, la siguiente se
+   "atoraba" a la derecha y en tablet se desacomodaban los videos.)
+   El ancho de cada tarjeta (33%, 50% o 100%) lo pone cada pantalla. */
+#services .container,
+#videos .container{ display: flex; flex-wrap: wrap; align-items: flex-start; }
+
+/* El título y el formulario de videos siempre ocupan su propia fila */
+#services .subheader,
+#videos .subheader{ width: 100%; }
+
+.service, .video-item{ padding: 15px; text-align: center; }
+.service img{ height: 60px; margin-bottom: 15px; }
+.service h3{ margin-bottom: 10px; }
+.service p, .video-item p{ line-height: 1.5; text-align: justify; }
+
+/* aspect-ratio mantiene el video en 16:9 sin importar el ancho */
+.video-item iframe{ width: 100%; aspect-ratio: 16 / 9; border: none; margin-bottom: 10px; }
+
+/* ---------- Footer y redes sociales ---------- */
+#footer{
+    margin-top: 40px;
+    padding: 5px 0 40px;
+    background: var(--gris-footer);
+    color: white;
+    text-align: center;
+}
+
+#footer .subheader{ border-color: #555; }
+
+#networks{ display: flex; justify-content: center; gap: 20px; margin: 20px 0; list-style: none; }
+#networks a{ color: white; font-size: 26px; }
+#networks a:hover{ color: var(--color-pantalla); }
+
+/* ---------- Formulario de contacto (partes comunes) ---------- */
+#contact-form{
+    margin: 30px auto 0;
+    text-align: left;
+    background: var(--gris-formulario);
+    border: 2px solid var(--color-pantalla);
+    transition: all 300ms;   /* el cambio entre pantallas se ve animado */
+}
+
+#contact-form + p{ margin-top: 30px; }   /* separa el formulario del texto de redes */
+
+.form-title{ text-align: center; margin-bottom: 20px; }
+
+/* El acomodo de los campos usa CSS Grid.
+   El número de columnas se define en cada pantalla (3, 2 o 1). */
+.form-grid{ display: grid; }
+
+#contact-form label{ display: block; margin-bottom: 5px; }
+#contact-form .opcional{ font-size: 13px; color: #aaa; }   /* "(opcional)" del teléfono */
+
+#contact-form input,
+#contact-form textarea{
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;   /* 16px o más evita que el iPhone haga zoom al escribir */
+    border: 1px solid #999;
+    resize: vertical;  /* el mensaje solo se estira hacia abajo */
+}
+
+/* Al escribir, el campo se marca con el color de la pantalla */
+#contact-form input:focus,
+#contact-form textarea:focus{ outline: 2px solid var(--color-pantalla); }
+
+#contact-form button{
+    display: block;
+    padding: 10px 30px;
+    font-size: 16px;
+    color: white;
+    background: var(--color-pantalla);
+    border: none;
+    cursor: pointer;
+}
+
+#contact-form button:hover{ filter: brightness(0.85); }   /* se oscurece sin cambiar de color */
+#contact-form button:disabled{ opacity: 0.6; cursor: not-allowed; }   /* mientras se envía */
+
+/* Mensaje de estado que pone js/contacto.js (enviado, error o enviando) */
+#cf-estado{ min-height: 22px; margin-top: 12px; text-align: center; }
+#cf-estado.ok{ color: #81c784; }
+#cf-estado.error{ color: #ef9a9a; }
+#cf-estado.info{ color: #ddd; }
+
+/* ---------- Formulario para subir videos (partes comunes) ---------- */
+/* Los videos subidos usan la misma tarjeta .video-item; si el link es un
+   archivo .mp4 se muestra con <video> en lugar de <iframe> */
+.video-item video{ width: 100%; aspect-ratio: 16 / 9; background: #000; margin-bottom: 10px; }
+.video-item > a{ display: block; padding: 40px 0; color: var(--color-pantalla); font-weight: bold; }
+
+#video-form{
+    width: 100%;           /* ocupa su propia fila, debajo de todas las tarjetas */
+    margin: 30px auto 0;
+    text-align: left;
+    background: #f4f4f4;
+    border: 2px solid var(--color-pantalla);
+    transition: all 300ms;
+}
+
+#video-form .form-field{ margin-bottom: 15px; }
+#video-form label{ display: block; margin-bottom: 5px; font-weight: bold; }
+
+#video-form input,
+#video-form textarea{
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #999;
+    resize: vertical;
+}
+
+#video-form input:focus,
+#video-form textarea:focus{ outline: 2px solid var(--color-pantalla); }
+
+#video-form button{
+    display: block;
+    padding: 10px 30px;
+    font-size: 16px;
+    color: white;
+    background: var(--color-pantalla);
+    border: none;
+    cursor: pointer;
+}
+
+#video-form button:hover{ filter: brightness(0.85); }
+#video-form button:disabled{ opacity: 0.6; cursor: not-allowed; }
+
+/* Mensaje de estado que pone js/videos.js */
+#vf-estado{ min-height: 22px; margin-top: 12px; text-align: center; }
+#vf-estado.ok{ color: #2e7d32; }
+#vf-estado.error{ color: #c62828; }
+#vf-estado.info{ color: #555; }
+
+
+
+/* #####################################################################
+   PARTE 1. PANTALLA ESCRITORIO  (1000px o más)  ->  VERDE
+   Formulario ancho de 3 columnas y botón a la derecha.
+   ##################################################################### */
+@media (min-width: 1000px){
+
+    /* a) Color de la pantalla */
+    :root{ --color-pantalla: #2e7d32; }
+
+    /* b) Encabezado: logo y menú en la misma fila */
+    .container{ width: 85%; }
+    #logo h1{ font-size: 30px; }
+    #menu li{ margin: 0 15px; }
+
+    /* c) Slider */
+    #slider{ height: 260px; }
+    #slider h2{ font-size: 38px; }
+
+    /* d) Especies y videos: 3 tarjetas por fila */
+    .service, .video-item{ width: 33.33%; }
+
+    /* e) Formulario */
+    #contact-form{
+        max-width: 900px;
+        padding: 30px;
+        border-radius: 4px;
+    }
+
+    .form-title{ font-size: 24px; }
+
+    /* Fila 1: nombre | correo | teléfono */
+    .form-grid{
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 18px;
+    }
+
+    /* Asunto y mensaje ocupan todo el ancho (de la columna 1 a la última) */
+    .form-field:has(#cf-asunto),
+    .form-field-full{ grid-column: 1 / -1; }
+
+    /* margin-left: auto empuja el botón a la derecha */
+    #contact-form button{ margin: 20px 0 0 auto; }
+
+    /* f) Formulario de videos: mediano y botón a la derecha */
+    #video-form{ max-width: 700px; padding: 30px; border-radius: 4px; }
+    #video-form button{ margin: 5px 0 0 auto; }
+}
+
+
+
+/* #####################################################################
+   PARTE 2. PANTALLA TABLET  (de 601px a 999px)  ->  AZUL
+   Formulario mediano de 2 columnas y botón centrado.
+   ##################################################################### */
+@media (min-width: 601px) and (max-width: 999px){
+
+    /* a) Color de la pantalla */
+    :root{ --color-pantalla: #1565c0; }
+
+    /* b) Encabezado: el logo arriba y el menú abajo */
+    .container{ width: 92%; }
+    #main-header .container{ flex-direction: column; }
+    #logo h1{ font-size: 26px; }
+    #menu li{ margin: 0 12px; }
+
+    /* c) Slider */
+    #slider{ height: 200px; }
+    #slider h2{ font-size: 30px; }
+
+    /* d) Especies y videos: 2 tarjetas por fila */
+    .service, .video-item{ width: 50%; }
+
+    /* e) Formulario */
+    #contact-form{
+        max-width: 640px;
+        padding: 25px;
+        border-radius: 12px;   /* esquinas redondeadas */
+    }
+
+    .form-title{ font-size: 22px; }
+
+    /* Fila 1: nombre | correo     Fila 2: teléfono | asunto */
+    .form-grid{
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* El mensaje ocupa todo el ancho */
+    .form-field-full{ grid-column: 1 / -1; }
+
+    /* margin auto a los lados centra el botón */
+    #contact-form button{ margin: 20px auto 0; border-radius: 6px; }
+
+    /* f) Formulario de videos: esquinas redondeadas y botón centrado */
+    #video-form{ max-width: 600px; padding: 25px; border-radius: 12px; }
+    #video-form button{ margin: 5px auto 0; border-radius: 6px; }
+}
+
+
+
+/* #####################################################################
+   PARTE 3. PANTALLA MÓVIL  (600px o menos)  ->  NARANJA
+   Formulario a todo el ancho, 1 columna y botón grande.
+   ##################################################################### */
+@media (max-width: 600px){
+
+    /* a) Color de la pantalla */
+    :root{ --color-pantalla: #c84300; }
+
+    /* b) Encabezado: todo centrado y más chico */
+    .container{ width: 95%; }
+    #main-header .container{ flex-direction: column; gap: 10px; }
+    #logo h1{ font-size: 22px; text-align: center; }
+    #menu li{ margin: 0 8px; }
+
+    /* c) Slider */
+    #slider{ height: 160px; }
+    #slider h2{ font-size: 22px; }
+
+    /* d) Especies y videos: 1 tarjeta por fila */
+    .subheader{ font-size: 24px; }
+    .service, .video-item{ width: 100%; }
+
+    /* e) Formulario */
+    #contact-form{
+        padding: 18px 12px;
+        border-width: 0 0 0 6px;   /* solo queda una barra de color a la izquierda */
+        border-radius: 0;
+    }
+
+    .form-title{ font-size: 19px; }
+
+    /* Todos los campos uno debajo de otro */
+    .form-grid{
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Botón a todo el ancho y redondo: más fácil de tocar con el dedo */
+    #contact-form button{
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 25px;
+    }
+
+    /* f) Formulario de videos: a todo el ancho y botón grande */
+    #video-form{ padding: 18px 12px; border-width: 0 0 0 6px; border-radius: 0; }
+    #video-form button{ width: 100%; padding: 14px; border-radius: 25px; }
+}
+
+/* ---------- Notificaciones push (todas las pantallas) ---------- */
+#notificaciones{ text-align: center; margin: 0 auto 30px; padding: 16px; max-width: 600px;
+    border: 1px solid #ddd; border-radius: 8px; background: #f7f7f7; }
+#notificaciones p{ margin: 0 0 10px; }
+#btn-notificaciones{ cursor: pointer; border: none; border-radius: 6px; padding: 10px 20px;
+    font-size: 16px; color: #fff; background: var(--color-pantalla, #2e7d32); }
+#btn-notificaciones:disabled{ opacity: .6; cursor: default; }
+#btn-notificaciones.activado{ background: #555; }
+#notif-estado{ min-height: 20px; margin-top: 10px; font-size: 14px; }
+#notif-estado.ok{ color: #2e7d32; }
+#notif-estado.error{ color: #c62828; }
+#notif-estado.info{ color: #555; }
