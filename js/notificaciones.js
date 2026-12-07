@@ -30,7 +30,7 @@
     const soporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
     function botonActivado() {
-        boton.innerHTML = '<i class="fa-solid fa-bell"></i> Notificaciones activadas';
+        boton.innerHTML = '<i class="fa-solid fa-circle-check"></i> Notificaciones activadas';
         boton.classList.add('activado');
     }
 
