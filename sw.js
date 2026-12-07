@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'v24_cache_AngelBenitezPWA';
+const CACHE_NAME = 'v25_cache_AngelBenitezPWA';
 
 var urlsToCache = [
     "./",
@@ -21,6 +21,7 @@ var urlsToCache = [
     "./ico/favicon_192.png",
     "./ico/favicon_384.png",
     "./ico/favicon_512.png",
+    "./ico/badge_96.png",
     "./ico/apple-touch-icon.png"
 ];
 
@@ -88,8 +89,8 @@ self.addEventListener('push', e => {
     e.waitUntil(
         self.registration.showNotification(datos.title, {
             body: datos.body,
-            icon: './ico/favicon_192.png',
-            badge: './ico/favicon_96.png',
+            icon: './ico/favicon_192.png',     // favicon a color, la imagen grande del aviso
+            badge: './ico/badge_96.png',      // silueta blanca: Android la pinta en la barra de estado
             vibrate: [200, 100, 200],
             tag: 'nuevo-video',
             renotify: true,
