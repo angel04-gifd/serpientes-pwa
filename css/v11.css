@@ -184,6 +184,10 @@ a{ text-decoration: none; }
 .video-item video{ width: 100%; aspect-ratio: 16 / 9; background: #000; margin-bottom: 10px; }
 .video-item > a{ display: block; padding: 40px 0; color: var(--color-pantalla); font-weight: bold; }
 
+/* Salto de fila: obliga a que el formulario baje a su propio renglón,
+   aunque la última fila de videos tenga espacio libre */
+.salto-fila{ flex-basis: 100%; height: 0; }
+
 #video-form{
     width: 100%;           /* ocupa su propia fila, debajo de todas las tarjetas */
     margin: 30px auto 0;

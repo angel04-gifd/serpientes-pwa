@@ -92,10 +92,11 @@
         return tarjeta;
     }
 
-    // Publica la tarjeta debajo del último video (justo antes del formulario)
+    // Publica la tarjeta debajo del último video (antes del salto de fila y del formulario)
+    const salto = contenedor.querySelector('.salto-fila') || form;
     function publicar(video) {
         const tarjeta = crearTarjeta(video);
-        contenedor.insertBefore(tarjeta, form);
+        contenedor.insertBefore(tarjeta, salto);
         return tarjeta;
     }
 
