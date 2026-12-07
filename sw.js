@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'v23_cache_AngelBenitezPWA';
+const CACHE_NAME = 'v24_cache_AngelBenitezPWA';
 
 var urlsToCache = [
     "./",

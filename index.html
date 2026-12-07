@@ -27,7 +27,7 @@
     <!-- Hojas de estilo -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Versión de estilos: css/v10.css (serpientes) o css/v11.css (básico) -->
-    <link rel="stylesheet" href="css/v11.css?v=23">
+    <link rel="stylesheet" href="css/v11.css?v=24">
 </head>
 <body>
     <header id="main-header">
@@ -142,10 +142,12 @@
             <!-- Los videos subidos se publican aquí, debajo de los demás (js/videos.js) -->
             <div class="salto-fila"></div>
 
+            <!-- Desplegable: el formulario solo se ve al tocar "Subir un video" -->
+            <details class="desplegable" id="desplegable-video">
+                <summary><i class="fa-solid fa-upload"></i> Subir un video</summary>
+
             <!-- Formulario para subir videos (se guarda en la base de datos en línea y notifica a los suscritos) -->
             <form id="video-form" novalidate>
-                <h3 class="form-title">Subir un video</h3>
-
                 <div class="form-field">
                     <label for="vf-link">Link del video</label>
                     <input type="url" id="vf-link" name="link" maxlength="500" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." required>
@@ -159,6 +161,7 @@
                 <button type="submit" id="vf-subir"><i class="fa-solid fa-upload"></i> Subir</button>
                 <p id="vf-estado" role="status" aria-live="polite"></p>
             </form>
+            </details>
         </div>
     </div>
 
@@ -167,10 +170,12 @@
         <div class="container">
             <h2 class="subheader">Contacto</h2>
 
+            <!-- Desplegable: el formulario solo se ve al tocar "Escríbeme aquí" -->
+            <details class="desplegable" id="desplegable-contacto">
+                <summary><i class="fa-solid fa-envelope"></i> Escríbeme aquí</summary>
+
             <!-- Formulario de contacto (se guarda en la base de datos en línea) -->
             <form id="contact-form" novalidate>
-                <h3 class="form-title">O escríbeme aquí</h3>
-
                 <div class="form-grid">
                     <div class="form-field">
                         <label for="cf-nombre">Nombre</label>
@@ -201,6 +206,7 @@
                 <button type="submit" id="cf-enviar">Enviar mensaje</button>
                 <p id="cf-estado" role="status" aria-live="polite"></p>
             </form>
+            </details>
 
             <p>Envíame un mensaje en mis redes sociales :) </p>
             <ul id="networks">
@@ -228,10 +234,10 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="js/config.js?v=23"></script>
-    <script src="js/contacto.js?v=23"></script>
-    <script src="js/videos.js?v=23"></script>
-    <script src="js/notificaciones.js?v=23"></script>
-    <script src="main.js?v=23"></script>
+    <script src="js/config.js?v=24"></script>
+    <script src="js/contacto.js?v=24"></script>
+    <script src="js/videos.js?v=24"></script>
+    <script src="js/notificaciones.js?v=24"></script>
+    <script src="main.js?v=24"></script>
 </body>
 </html>
