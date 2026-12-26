@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Intercambio y asada</title>
-<meta name="claude:search" content="Sorteo de intercambio de regalos, tipo amigo secreto. Cada participante toca el papelito con su nombre, escribe su código personal y gira una ruleta que le muestra a quién le regala. Debajo está el plan de la asada: lugares, fotos en carrusel, votación del monto y tipo de regalo, una lista compartida donde cada quien se apunta con lo que lleva, horario y cooperación. Fondo rosa mexicano, papel picado y una piñata de estrella.">
+<meta name="claude:search" content="Sorteo de intercambio de regalos, tipo amigo secreto. Cada participante toca el papelito con su nombre, escribe su código personal y gira una ruleta que le muestra a quién le regala. Debajo está el plan de la asada: lugares, fotos en carrusel, propuestas escritas por cada quien, votación del monto y tipo de regalo, una lista compartida donde cada quien se apunta con lo que lleva, horario y cooperación. Fondo rosa mexicano, papel picado y una piñata de estrella.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -61,6 +61,12 @@ footer{text-align:center;padding:30px 16px 40px;font-weight:700}
 .yo button[aria-pressed=true]{background:var(--rosa);color:#fff}
 .cosa{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid #3a0a2633}
 .cosa s{opacity:.7}.cosa b{display:block;color:#a30052;line-height:1.25}.ap2{flex:none}.ap2:not(.quita){background:var(--tinta);color:#fff}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.dec>div{background:#fff;border:3px solid var(--tinta);padding:14px}.dec h3{font:400 22px/1.15 "Lilita One",Impact,sans-serif;margin:0 0 6px}
+.dec ul{list-style:none;margin:0 0 10px;padding:0}.dec li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #3a0a2633;overflow-wrap:anywhere}
+.dec li b{display:block;font-size:14px;color:#a30052;line-height:1.3}.dec .nada{margin:0 0 10px}
+.dec form{display:flex;gap:8px}.dec input{flex:1;min-height:46px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);padding:6px 10px;font-size:16px}
+.dec form button{flex:none;min-height:46px;border:0;background:var(--rosa);color:#fff;font-weight:800;padding:0 14px}.dec a{color:#a30052;font-weight:800}
 .vot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px}.vot h3{font:400 25px/1.1 "Lilita One",Impact,sans-serif;margin:0}.gana{margin:4px 0 10px;font-weight:700}
 .vot button{position:relative;display:block;width:100%;min-height:56px;margin-bottom:8px;padding:8px 14px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);text-align:left;font-weight:800;overflow:hidden}
 .vot button[aria-pressed=true]{border-color:var(--rosa);box-shadow:inset 0 0 0 2px var(--rosa)}
@@ -83,7 +89,8 @@ footer{text-align:center;padding:30px 16px 40px;font-weight:700}
 <div class="vot"><div><h3>¿De cuánto?</h3><p class="gana" id="G-monto"></p><div id="V-monto"></div></div><div><h3>¿De qué?</h3><p class="gana" id="G-tipo"></p><div id="V-tipo"></div></div></div>
 <p class="estado" id="vestado" role="status">Cargando votos…</p></section>
 <section class="b" id="lugares"><h2>Lugares</h2><p>Para 5 personas en domingo. Antes de ir, llamen y pregunten si dejan meter carbón, alcohol y piñata.</p><div class="lug" id="lug"></div></section>
-<section class="b sol" id="decidir"><h2>Hay que decidir hoy</h2><p>Estas palomitas se guardan solo en tu celular.</p><ul class="li" data-l="decidir"></ul></section>
+<section class="b sol" id="decidir"><h2>Hay que decidir hoy</h2><p>Elige quién eres y escribe qué propones en cada punto. Todos ven lo que puso cada quien.</p>
+<div class="yo" role="group" aria-label="¿Quién eres?"></div><p class="estado" id="pestado" role="status">Cargando propuestas…</p><div class="dec" id="dec"></div></section>
 <section class="b" id="comprar"><h2>Qué comprar</h2><p>Cantidades para 5. Elige quién eres y apúntate con lo que vas a llevar. Todos ven quién lleva cada cosa.</p>
 <div class="yo" role="group" aria-label="¿Quién eres?"></div><p class="estado" id="estado" role="status">Cargando la lista…</p><ul class="li" id="L-comprar"></ul></section>
 <section class="b sol" id="llevar"><h2>Qué llevar de casa</h2><p>También se apunta uno por cosa.</p><ul class="li" id="L-llevar"></ul></section>
@@ -157,8 +164,7 @@ const ve=k=>{const n=t.children.length;t.scrollTo({left:((pos()+k+n)%n)*t.client
 c.querySelector('.ant').onclick=()=>ve(-1);c.querySelector('.sig').onclick=()=>ve(1);t.addEventListener('scroll',pinta,{passive:true});
 for(const m of [...t.children])m.onerror=()=>{m.remove();if(!t.children.length){c.nextElementSibling.remove();c.remove()}else pinta()};pinta()}
 $('coo').innerHTML=[...L].sort((a,b)=>a[1]-b[1]).map(l=>`<li><span>${l[0]}</span><b>$${l[1]+280} a $${l[1]+350}</b></li>`).join('');
-const T={decidir:['Lugar, por votación en el grupo','Llamar al lugar','Hora de salida y punto de reunión','Quién lleva carro','Si va el extra','Votar el monto y tipo de regalo','Quién compra qué','Quién asa'],
-suyo:['Traje de baño y toalla','Sandalias y suéter','Regalo envuelto','Efectivo']};
+const T={suyo:['Traje de baño y toalla','Sandalias y suéter','Regalo envuelto','Efectivo']};
 let hecho={};try{hecho=JSON.parse(localStorage.getItem('asada')||'{}')}catch{}
 for(const u of document.querySelectorAll('.li[data-l]'))u.innerHTML=T[u.dataset.l].map((x,i)=>{const k=u.dataset.l+i;return `<li><label><input type="checkbox" id="${k}"${hecho[k]?' checked':''}><span>${x}</span></label></li>`}).join('');
 document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;hecho[e.target.id]=e.target.checked;try{localStorage.setItem('asada',JSON.stringify(hecho))}catch{}});
@@ -167,7 +173,8 @@ const GENTE=[...Object.keys(DATOS),'Extra'];let soy='',cosas=null,ocupado=false;
 const YO=[...document.querySelectorAll('.yo')];
 function pintaYo(){for(const y of YO)for(const b of y.children)b.setAttribute('aria-pressed',b.dataset.y===soy)}
 for(const y of YO){y.innerHTML=GENTE.map(n=>`<button type="button" data-y="${n}">${ver(n)}</button>`).join('');
-y.onclick=e=>{const b=e.target.closest('button');if(!b)return;soy=b.dataset.y;try{localStorage.setItem('soy',soy)}catch{}pintaYo();pinta();pintaV()}}pintaYo();
+y.onclick=e=>{const b=e.target.closest('button');if(!b)return;soy=b.dataset.y;try{localStorage.setItem('soy',soy)}catch{}pintaYo();pinta();pintaV();pintaP()}}pintaYo();
+function aNombre(id){const y=document.querySelector('#'+id+' .yo');y.scrollIntoView({block:'center'});y.firstElementChild.focus({preventScroll:true})}
 function di(t){$('estado').textContent=t}
 function pinta(){if(!cosas)return;for(const l of ['comprar','llevar']){const u=$('L-'+l);const foco=document.activeElement?.dataset?.id;u.replaceChildren(...cosas.filter(c=>c.lista===l).map(c=>{
 const li=document.createElement('li'),t=document.createElement('span'),n=document.createElement(c.quien?'s':'span');li.className='cosa';n.textContent=c.nombre;t.append(n);
@@ -175,7 +182,7 @@ if(c.quien){const b=document.createElement('b');b.textContent='Lo lleva '+ver(c.
 if(!c.quien||c.quien===soy){const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.className='ap2'+(c.quien?' quita':'');b.textContent=c.quien?'Quitarme':'Yo lo llevo';b.setAttribute('aria-label',b.textContent+': '+c.nombre);b.onclick=()=>apunta(c);li.append(b)}return li}));if(foco)u.querySelector(`[data-id="${foco}"]`)?.focus()}
 const f=cosas.filter(c=>!c.quien).length;di(f?'Faltan '+f+' cosas por apuntar.':'¡Listo, ya está todo repartido!')}
 async function trae(){if(ocupado)return;try{const r=await fetch(API+'cosas?select=id,lista,nombre,quien&order=orden',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!ocupado){cosas=d;pinta()}}catch{if(!cosas)di('No se pudo cargar la lista. Revisa tu internet y recarga.')}}
-async function apunta(c){if(!soy){di('Primero toca tu nombre aquí arriba.');YO[1].scrollIntoView({block:'center'});YO[1].firstElementChild.focus();return}if(ocupado)return;ocupado=true;const poner=!c.quien;let aviso='';
+async function apunta(c){if(!soy){di('Primero toca tu nombre aquí arriba.');aNombre('comprar');return}if(ocupado)return;ocupado=true;const poner=!c.quien;let aviso='';
 try{const r=await fetch(API+'rpc/apuntar',{method:'POST',headers:H,body:JSON.stringify({p_id:c.id,p_quien:soy,p_poner:poner})});if(!r.ok)throw 0;const q=await r.json();if(poner&&q!==soy)aviso='Te ganaron: '+c.nombre+' ya lo lleva '+ver(q)+'.';c.quien=q;const v=cosas.find(x=>x.id===c.id);if(v)v.quien=q}catch{aviso='No se guardó. Revisa tu internet e intenta otra vez.'}
 ocupado=false;pinta();if(aviso)di(aviso)}
 const OPC={monto:['$100','$150','$200','$300','$500'],tipo:['Botellas','Latas de alcohol','Peluche','Regalo según la persona','Libre']};let votos=null,votando=false;
@@ -185,11 +192,24 @@ function pintaV(){if(!votos)return;for(const k in OPC){const de=votos.filter(v=>
 const g=OPC[k].filter((o,i)=>m&&cu[i].length===m);$('G-'+k).textContent=!m?'Todavía nadie vota.':g.length>1?'Empate: '+g.join(' y '):'Va ganando: '+g[0]}
 const f=Object.keys(DATOS).filter(n=>votos.filter(v=>v.quien===n).length<2);$('vestado').textContent=f.length?'Faltan de votar: '+f.join(', ')+'.':'¡Ya votaron todos!'}
 async function traeV(){if(votando)return;try{const r=await fetch(API+'votos?select=tema,quien,opcion',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!votando){votos=d;pintaV()}}catch{if(!votos)$('vestado').textContent='No se pudieron cargar los votos. Revisa tu internet y recarga.'}}
-document.querySelector('.vot').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(!soy){$('vestado').textContent='Primero toca tu nombre.';YO[0].scrollIntoView({block:'center'});YO[0].firstElementChild.focus();return}if(votando||!votos)return;votando=true;let mal=false;
+document.querySelector('.vot').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(!soy){$('vestado').textContent='Primero toca tu nombre.';aNombre('intercambio');return}if(votando||!votos)return;votando=true;let mal=false;
 const k=b.dataset.k,o=OPC[k][b.dataset.i],quita=votos.some(v=>v.tema===k&&v.quien===soy&&v.opcion===o),yo2=soy;
 try{const r=await fetch(API+'rpc/votar',{method:'POST',headers:H,body:JSON.stringify({p_tema:k,p_quien:yo2,p_opcion:quita?null:o})});if(!r.ok)throw 0;votos=votos.filter(v=>!(v.tema===k&&v.quien===yo2));if(!quita)votos.push({tema:k,quien:yo2,opcion:o})}catch{mal=true}
 votando=false;pintaV();if(mal)$('vestado').textContent='No se guardó tu voto. Intenta otra vez.'};
-function todo(){if(!document.hidden){trae();traeV()}}
+const DEC=[['lugar','¿A qué lugar vamos?','Ej. Maguey Blanco'],['hora','¿A qué hora y dónde nos vemos?','Ej. 10:00 am en el centro'],['carro','¿Quién lleva carro?','Ej. Yo llevo, caben 4'],['compras','¿Quién compra qué?','Ej. Yo junto el dinero'],['asa','¿Quién asa?','Ej. Que ase Alex'],['extra','¿Va el extra?','Ej. Sí, que venga'],['llamar','¿Quién llama al lugar?','Ej. Yo llamo hoy']];
+let props=null,mandando=false;const dp=t=>{$('pestado').textContent=t};
+$('dec').innerHTML=DEC.map(([k,t,e])=>`<div><h3>${t}</h3><div id="P-${k}"></div><form data-k="${k}"><input id="I-${k}" maxlength="140" autocomplete="off" placeholder="${e}" aria-label="Tu propuesta: ${t}"><button>Proponer</button></form></div>`).join('')+'<div><h3>¿De cuánto y de qué es el regalo?</h3><p class="nada">Eso se vota arriba, en <a href="#intercambio">Intercambio</a>.</p></div>';
+function pintaP(){if(!props)return;for(const [k] of DEC){const c=$('P-'+k),de=props.filter(x=>x.tema===k);
+if(!de.length){const q=document.createElement('p');q.className='nada';q.textContent='Todavía nadie propone.';c.replaceChildren(q);continue}
+const mio=de.find(x=>x.quien===soy),u=document.createElement('ul');u.append(...de.map(x=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('b');b.textContent=ver(x.quien);t.append(b,x.texto);li.append(t);
+const es=x.quien===soy;if(es||!mio||mio.texto!==x.texto){const o=document.createElement('button');o.type='button';o.className='ap2 quita';o.textContent=es?'Borrar':'Yo también';o.setAttribute('aria-label',o.textContent+': '+x.texto);o.onclick=()=>propon(k,es?null:x.texto);li.append(o)}return li}));c.replaceChildren(u)}
+dp(soy?'Estás escribiendo como '+ver(soy)+'.':'Primero toca tu nombre.')}
+async function traeP(){if(mandando)return;try{const r=await fetch(API+'propuestas?select=tema,quien,texto&order=creado',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!mandando&&JSON.stringify(d)!==JSON.stringify(props)){props=d;pintaP()}}catch{if(!props)dp('No se pudieron cargar las propuestas. Revisa tu internet y recarga.')}}
+async function propon(k,texto){if(!soy){dp('Primero toca tu nombre.');aNombre('decidir');return false}if(mandando||!props)return false;mandando=true;const q=soy;let ok=true;
+try{const r=await fetch(API+'rpc/proponer',{method:'POST',headers:H,body:JSON.stringify({p_tema:k,p_quien:q,p_texto:texto})});if(!r.ok)throw 0;const i=props.findIndex(x=>x.tema===k&&x.quien===q);props=[...props];if(!texto)props.splice(i,i<0?0:1);else if(i<0)props.push({tema:k,quien:q,texto});else props[i]={tema:k,quien:q,texto}}catch{ok=false}
+mandando=false;pintaP();if(!ok)dp('No se guardó. Revisa tu internet e intenta otra vez.');return ok}
+$('dec').onsubmit=async e=>{e.preventDefault();const i=e.target.querySelector('input'),v=i.value.trim();if(!v){i.focus();return}if(await propon(e.target.dataset.k,v)&&i.value.trim()===v)i.value=''};
+function todo(){if(!document.hidden){trae();traeV();traeP()}}
 todo();setInterval(todo,15000);document.addEventListener('visibilitychange',todo);
 $('hor').innerHTML=[['10:00 am','Salir'],['11:00 am','Llegar y apartar asador'],['12:30 pm','Prender el carbón'],['1:30 pm','Comer'],['3:00 pm','Intercambio'],['4:00 pm','Piñata'],['5:00 pm','Apagar bien el carbón y recoger']].map(h=>`<li><b>${h[0]}</b><span>${h[1]}</span></li>`).join('');
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)d.close()});
