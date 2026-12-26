@@ -58,7 +58,10 @@ footer{text-align:center;padding:30px 16px 40px;font-weight:700}
 .car .ant{left:0}.car .sig{right:0}.car output{position:absolute;right:8px;bottom:8px;background:#3a0a26d9;color:#fff;font-size:14px;font-weight:700;padding:1px 9px}
 .lug .cre{font-size:13px;margin:0 0 10px}.lug .cre a{display:inline;border:0;min-height:0;font-weight:500;text-decoration:underline}
 .yo{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.yo button,.ap2{min-height:44px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);font-weight:800;padding:6px 14px}
-.yo button[aria-pressed=true]{background:var(--rosa);color:#fff}
+.yo form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:#fff;border:3px solid var(--tinta);padding:14px;width:min(100%,430px)}
+.yo label{flex:1 0 100%;font-weight:800}.yo input{flex:1 1 120px;min-height:48px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);font-size:20px;font-weight:800;letter-spacing:.2em;padding:4px 12px}
+.yo form button{background:var(--rosa);color:#fff;border:0;min-height:48px}.yo form p{flex:1 0 100%;margin:0;color:#b00020;font-weight:800}.yo form p:empty{display:none}
+.yo .soy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0;font-weight:800;font-size:19px}
 .cosa{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid #3a0a2633}
 .cosa s{opacity:.7}.cosa b{display:block;color:#a30052;line-height:1.25}.ap2{flex:none}.ap2:not(.quita){background:var(--tinta);color:#fff}
 .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
@@ -84,15 +87,15 @@ footer{text-align:center;padding:30px 16px 40px;font-weight:700}
 .coo{list-style:none;margin:0;padding:0;max-width:640px}.coo li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #ffffff55}.coo b{white-space:nowrap;font-size:19px}
 .b.noche :focus-visible{outline-color:var(--sol)}.lug :focus-visible,.li :focus-visible{outline-color:var(--rosa)}
 </style>
-<section class="b sol" id="intercambio"><h2>¿De qué va el intercambio?</h2><p>Elige quién eres y vota por el monto y por el tipo de regalo. Puedes cambiar tu voto.</p>
-<div class="yo" role="group" aria-label="¿Quién eres?"></div>
+<section class="b sol" id="intercambio"><h2>¿De qué va el intercambio?</h2><p>Vota por el monto y por el tipo de regalo. Puedes cambiar tu voto.</p>
+<div class="yo"></div>
 <div class="vot"><div><h3>¿De cuánto?</h3><p class="gana" id="G-monto"></p><div id="V-monto"></div></div><div><h3>¿De qué?</h3><p class="gana" id="G-tipo"></p><div id="V-tipo"></div></div></div>
 <p class="estado" id="vestado" role="status">Cargando votos…</p></section>
 <section class="b" id="lugares"><h2>Lugares</h2><p>Para 5 personas en domingo. Antes de ir, llamen y pregunten si dejan meter carbón, alcohol y piñata.</p><div class="lug" id="lug"></div></section>
-<section class="b sol" id="decidir"><h2>Hay que decidir hoy</h2><p>Elige quién eres y escribe qué propones en cada punto. Todos ven lo que puso cada quien.</p>
-<div class="yo" role="group" aria-label="¿Quién eres?"></div><p class="estado" id="pestado" role="status">Cargando propuestas…</p><div class="dec" id="dec"></div></section>
-<section class="b" id="comprar"><h2>Qué comprar</h2><p>Cantidades para 5. Elige quién eres y apúntate con lo que vas a llevar. Todos ven quién lleva cada cosa.</p>
-<div class="yo" role="group" aria-label="¿Quién eres?"></div><p class="estado" id="estado" role="status">Cargando la lista…</p><ul class="li" id="L-comprar"></ul></section>
+<section class="b sol" id="decidir"><h2>Hay que decidir hoy</h2><p>Escribe qué propones en cada punto. Todos ven lo que puso cada quien.</p>
+<div class="yo"></div><p class="estado" id="pestado" role="status">Cargando propuestas…</p><div class="dec" id="dec"></div></section>
+<section class="b" id="comprar"><h2>Qué comprar</h2><p>Cantidades para 5. Apúntate con lo que vas a llevar. Todos ven quién lleva cada cosa.</p>
+<div class="yo"></div><p class="estado" id="estado" role="status">Cargando la lista…</p><ul class="li" id="L-comprar"></ul></section>
 <section class="b sol" id="llevar"><h2>Qué llevar de casa</h2><p>También se apunta uno por cosa.</p><ul class="li" id="L-llevar"></ul></section>
 <section class="b" id="suyo"><h2>Cada quien lo suyo</h2><p>Esto lo llevan todos. Se palomea solo en tu celular.</p><ul class="li" data-l="suyo"></ul></section>
 <section class="b noche" id="horario"><h2>Horario del domingo</h2><p>La carne viaja en la hielera, con hielo.</p><ol class="hor" id="hor"></ol></section>
@@ -141,7 +144,7 @@ function limpia(){clearTimeout(reloj);anim?.cancel();anim=null;toca='';$('giro')
 $('papeles').onclick=e=>{const b=e.target.closest('button');if(!b)return;yo=b.dataset.n;limpia();$('hola').textContent='Hola, '+ver(yo);d.showModal();$('codigo').focus()};
 $('f').onsubmit=e=>{e.preventDefault();const t=String.fromCharCode(...cifra(DATOS[yo],yo+$('codigo').value.trim()));
 if(!t.startsWith('REGALO:')){$('error').textContent='Ese código no es el de '+yo+'. Revísalo.';$('codigo').select();return}
-toca=t.slice(7).trim();const o=otros();
+toca=t.slice(7).trim();entra(yo,$('codigo').value.trim());const o=otros();
 $('giro').innerHTML=[...o,...o].map((n,i)=>`<g transform="rotate(${i*45} 150 150)"><path d="M150 150L94.5 16A145 145 0 0 1 205.5 16z" fill="${['#d9006c','#ffd23f','#12b5b0','#fffaf0'][i%4]}" stroke="#3a0a26" stroke-width="2"/>${ANTES[n]?`<text class="ap" x="150" y="36" fill="${i%4?'#3a0a26':'#fff'}">${ANTES[n]}</text>`:''}<text x="150" y="${ANTES[n]?55:44}" fill="${i%4?'#3a0a26':'#fff'}">${n}</text>${APODO[n]?`<text class="ap" x="150" y="59" fill="${i%4?'#3a0a26':'#fff'}">${APODO[n]}</text>`:''}</g>`).join('');
 $('f').hidden=true;$('g').hidden=false;$('girar').focus()};
 function otros(){return Object.keys(DATOS).filter(n=>n!==yo)}
@@ -171,12 +174,14 @@ let hecho={};try{hecho=JSON.parse(localStorage.getItem('asada')||'{}')}catch{}
 for(const u of document.querySelectorAll('.li[data-l]'))u.innerHTML=T[u.dataset.l].map((x,i)=>{const k=u.dataset.l+i;return `<li><label><input type="checkbox" id="${k}"${hecho[k]?' checked':''}><span>${x}</span></label></li>`}).join('');
 document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;hecho[e.target.id]=e.target.checked;try{localStorage.setItem('asada',JSON.stringify(hecho))}catch{}});
 const API='https://liqdittqqrbpddaktwzw.supabase.co/rest/v1/',H={apikey:'sb_publishable_ba7pslctSAiGHjpAoJzwew_As33TLoq','Content-Type':'application/json'};
-const GENTE=[...Object.keys(DATOS),'Extra'];let soy='',cosas=null,ocupado=false;try{soy=localStorage.getItem('soy')||''}catch{}if(!GENTE.includes(soy))soy='';
+let soy='',clave='',cosas=null,ocupado=false;
+function abre(n,c){const t=String.fromCharCode(...cifra(DATOS[n],n+c));return t.startsWith('REGALO:')?t.slice(7).trim():''}
+function entra(n,c){soy=n;clave=c;try{if(n)localStorage.setItem('yo',JSON.stringify([n,c]));else localStorage.removeItem('yo')}catch{}pintaYo();pinta();pintaV();pintaP()}
 const YO=[...document.querySelectorAll('.yo')];
-function pintaYo(){for(const y of YO)for(const b of y.children)b.setAttribute('aria-pressed',b.dataset.y===soy)}
-for(const y of YO){y.innerHTML=GENTE.map(n=>`<button type="button" data-y="${n}">${ver(n)}</button>`).join('');
-y.onclick=e=>{const b=e.target.closest('button');if(!b)return;soy=b.dataset.y;try{localStorage.setItem('soy',soy)}catch{}pintaYo();pinta();pintaV();pintaP()}}pintaYo();
-function aNombre(id){const y=document.querySelector('#'+id+' .yo');y.scrollIntoView({block:'center'});y.firstElementChild.focus({preventScroll:true})}
+function pintaYo(){YO.forEach((y,i)=>{y.innerHTML=soy?`<p class="soy"><span>Eres ${ver(soy)}</span><button type="button">No soy yo</button></p>`:`<form><label for="k${i}">Pon tu código del intercambio para participar</label><input id="k${i}" inputmode="numeric" maxlength="4" autocomplete="off"><button>Entrar</button><p role="alert"></p></form>`;
+if(soy)y.querySelector('button').onclick=()=>entra('','');
+else y.querySelector('form').onsubmit=e=>{e.preventDefault();const c=y.querySelector('input').value.trim(),n=Object.keys(DATOS).find(n=>abre(n,c));if(n){entra(n,c);y.querySelector('button').focus({preventScroll:true})}else{y.querySelector('form p').textContent='Ese código no existe. Revísalo.';y.querySelector('input').select()}}})}
+function aNombre(id){const y=document.querySelector('#'+id+' .yo');y.scrollIntoView({block:'center'});y.querySelector('input,button').focus({preventScroll:true})}
 function di(t){$('estado').textContent=t}
 function pinta(){if(!cosas)return;for(const l of ['comprar','llevar']){const u=$('L-'+l);const foco=document.activeElement?.dataset?.id;u.replaceChildren(...cosas.filter(c=>c.lista===l).map(c=>{
 const li=document.createElement('li'),t=document.createElement('span'),n=document.createElement(c.quien?'s':'span');li.className='cosa';n.textContent=c.nombre;t.append(n);
@@ -184,8 +189,8 @@ if(c.quien){const b=document.createElement('b');b.textContent='Lo lleva '+ver(c.
 if(!c.quien||c.quien===soy){const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.className='ap2'+(c.quien?' quita':'');b.textContent=c.quien?'Quitarme':'Yo lo llevo';b.setAttribute('aria-label',b.textContent+': '+c.nombre);b.onclick=()=>apunta(c);li.append(b)}return li}));if(foco)u.querySelector(`[data-id="${foco}"]`)?.focus()}
 const f=cosas.filter(c=>!c.quien).length;di(f?'Faltan '+f+' cosas por apuntar.':'¡Listo, ya está todo repartido!')}
 async function trae(){if(ocupado)return;try{const r=await fetch(API+'cosas?select=id,lista,nombre,quien&order=orden',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!ocupado){cosas=d;pinta()}}catch{if(!cosas)di('No se pudo cargar la lista. Revisa tu internet y recarga.')}}
-async function apunta(c){if(!soy){di('Primero toca tu nombre aquí arriba.');aNombre('comprar');return}if(ocupado)return;ocupado=true;const poner=!c.quien;let aviso='';
-try{const r=await fetch(API+'rpc/apuntar',{method:'POST',headers:H,body:JSON.stringify({p_id:c.id,p_quien:soy,p_poner:poner})});if(!r.ok)throw 0;const q=await r.json();if(poner&&q!==soy)aviso='Te ganaron: '+c.nombre+' ya lo lleva '+ver(q)+'.';c.quien=q;const v=cosas.find(x=>x.id===c.id);if(v)v.quien=q}catch{aviso='No se guardó. Revisa tu internet e intenta otra vez.'}
+async function apunta(c){if(!soy){di('Primero pon tu código aquí arriba.');aNombre('comprar');return}if(ocupado)return;ocupado=true;const poner=!c.quien;let aviso='';
+try{const r=await fetch(API+'rpc/apuntar',{method:'POST',headers:H,body:JSON.stringify({p_id:c.id,p_quien:soy,p_codigo:clave,p_poner:poner})});if(!r.ok)throw 0;const q=await r.json();if(poner&&q!==soy)aviso='Te ganaron: '+c.nombre+' ya lo lleva '+ver(q)+'.';c.quien=q;const v=cosas.find(x=>x.id===c.id);if(v)v.quien=q}catch{aviso='No se guardó. Revisa tu internet e intenta otra vez.'}
 ocupado=false;pinta();if(aviso)di(aviso)}
 const OPC={monto:['$100','$150','$200','$300','$500'],tipo:['Botellas','Latas de alcohol','Peluche','Regalo según la persona','Libre']};let votos=null,votando=false;
 for(const k in OPC)$('V-'+k).innerHTML=OPC[k].map((o,i)=>`<button type="button" aria-pressed="false" data-k="${k}" data-i="${i}"><i style="width:0"></i><span><b>${o}</b><b class="n"></b></span><small></small></button>`).join('');
@@ -194,9 +199,9 @@ function pintaV(){if(!votos)return;for(const k in OPC){const de=votos.filter(v=>
 const g=OPC[k].filter((o,i)=>m&&cu[i].length===m);$('G-'+k).textContent=!m?'Todavía nadie vota.':g.length>1?'Empate: '+g.join(' y '):'Va ganando: '+g[0]}
 const f=Object.keys(DATOS).filter(n=>votos.filter(v=>v.quien===n).length<2);$('vestado').textContent=f.length?'Faltan de votar: '+f.join(', ')+'.':'¡Ya votaron todos!'}
 async function traeV(){if(votando)return;try{const r=await fetch(API+'votos?select=tema,quien,opcion',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!votando){votos=d;pintaV()}}catch{if(!votos)$('vestado').textContent='No se pudieron cargar los votos. Revisa tu internet y recarga.'}}
-document.querySelector('.vot').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(!soy){$('vestado').textContent='Primero toca tu nombre.';aNombre('intercambio');return}if(votando||!votos)return;votando=true;let mal=false;
+document.querySelector('.vot').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(!soy){$('vestado').textContent='Primero pon tu código.';aNombre('intercambio');return}if(votando||!votos)return;votando=true;let mal=false;
 const k=b.dataset.k,o=OPC[k][b.dataset.i],quita=votos.some(v=>v.tema===k&&v.quien===soy&&v.opcion===o),yo2=soy;
-try{const r=await fetch(API+'rpc/votar',{method:'POST',headers:H,body:JSON.stringify({p_tema:k,p_quien:yo2,p_opcion:quita?null:o})});if(!r.ok)throw 0;votos=votos.filter(v=>!(v.tema===k&&v.quien===yo2));if(!quita)votos.push({tema:k,quien:yo2,opcion:o})}catch{mal=true}
+try{const r=await fetch(API+'rpc/votar',{method:'POST',headers:H,body:JSON.stringify({p_tema:k,p_quien:yo2,p_codigo:clave,p_opcion:quita?null:o})});if(!r.ok)throw 0;votos=votos.filter(v=>!(v.tema===k&&v.quien===yo2));if(!quita)votos.push({tema:k,quien:yo2,opcion:o})}catch{mal=true}
 votando=false;pintaV();if(mal)$('vestado').textContent='No se guardó tu voto. Intenta otra vez.'};
 const DEC=[['lugar','¿A qué lugar vamos?','Ej. Maguey Blanco'],['hora','¿A qué hora y dónde nos vemos?','Ej. 10:00 am en el centro'],['carro','¿Quién lleva carro?','Ej. Yo llevo, caben 4'],['compras','¿Quién compra qué?','Ej. Yo junto el dinero'],['asa','¿Quién asa?','Ej. Que ase Alex'],['extra','¿Va el extra?','Ej. Sí, que venga'],['llamar','¿Quién llama al lugar?','Ej. Yo llamo hoy']];
 let props=null,mandando=false;const dp=t=>{$('pestado').textContent=t};
@@ -205,13 +210,14 @@ function pintaP(){if(!props)return;for(const [k] of DEC){const c=$('P-'+k),de=pr
 if(!de.length){const q=document.createElement('p');q.className='nada';q.textContent='Todavía nadie propone.';c.replaceChildren(q);continue}
 const mio=de.find(x=>x.quien===soy),u=document.createElement('ul');u.append(...de.map(x=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('b');b.textContent=ver(x.quien);t.append(b,x.texto);li.append(t);
 const es=x.quien===soy;if(es||!mio||mio.texto!==x.texto){const o=document.createElement('button');o.type='button';o.className='ap2 quita';o.textContent=es?'Borrar':'Yo también';o.setAttribute('aria-label',o.textContent+': '+x.texto);o.onclick=()=>propon(k,es?null:x.texto);li.append(o)}return li}));c.replaceChildren(u)}
-dp(soy?'Estás escribiendo como '+ver(soy)+'.':'Primero toca tu nombre.')}
+dp(soy?'Estás escribiendo como '+ver(soy)+'.':'Primero pon tu código.')}
 async function traeP(){if(mandando)return;try{const r=await fetch(API+'propuestas?select=tema,quien,texto&order=creado',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!mandando&&JSON.stringify(d)!==JSON.stringify(props)){props=d;pintaP()}}catch{if(!props)dp('No se pudieron cargar las propuestas. Revisa tu internet y recarga.')}}
-async function propon(k,texto){if(!soy){dp('Primero toca tu nombre.');aNombre('decidir');return false}if(mandando||!props)return false;mandando=true;const q=soy;let ok=true;
-try{const r=await fetch(API+'rpc/proponer',{method:'POST',headers:H,body:JSON.stringify({p_tema:k,p_quien:q,p_texto:texto})});if(!r.ok)throw 0;const i=props.findIndex(x=>x.tema===k&&x.quien===q);props=[...props];if(!texto)props.splice(i,i<0?0:1);else if(i<0)props.push({tema:k,quien:q,texto});else props[i]={tema:k,quien:q,texto}}catch{ok=false}
+async function propon(k,texto){if(!soy){dp('Primero pon tu código.');aNombre('decidir');return false}if(mandando||!props)return false;mandando=true;const q=soy;let ok=true;
+try{const r=await fetch(API+'rpc/proponer',{method:'POST',headers:H,body:JSON.stringify({p_tema:k,p_quien:q,p_codigo:clave,p_texto:texto})});if(!r.ok)throw 0;const i=props.findIndex(x=>x.tema===k&&x.quien===q);props=[...props];if(!texto)props.splice(i,i<0?0:1);else if(i<0)props.push({tema:k,quien:q,texto});else props[i]={tema:k,quien:q,texto}}catch{ok=false}
 mandando=false;pintaP();if(!ok)dp('No se guardó. Revisa tu internet e intenta otra vez.');return ok}
 $('dec').onsubmit=async e=>{e.preventDefault();const i=e.target.querySelector('input'),v=i.value.trim();if(!v){i.focus();return}if(await propon(e.target.dataset.k,v)&&i.value.trim()===v)i.value=''};
 function todo(){if(!document.hidden){trae();traeV();traeP()}}
+try{localStorage.removeItem('soy');const [n,c]=JSON.parse(localStorage.getItem('yo')||'[]');if(DATOS[n]&&abre(n,c)){soy=n;clave=c}}catch{}pintaYo();
 todo();setInterval(todo,15000);document.addEventListener('visibilitychange',todo);
 $('hor').innerHTML=[['10:00 am','Salir'],['11:00 am','Llegar y apartar asador'],['12:30 pm','Prender el carbón'],['1:30 pm','Comer'],['3:00 pm','Intercambio'],['4:00 pm','Piñata'],['5:00 pm','Apagar bien el carbón y recoger']].map(h=>`<li><b>${h[0]}</b><span>${h[1]}</span></li>`).join('');
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)d.close()});
