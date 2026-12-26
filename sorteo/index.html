@@ -31,7 +31,7 @@ header p{max-width:32em;margin:10px auto 0}
 <g fill="none" stroke="#c4162f" stroke-width="7" stroke-dasharray="7 5"><circle cx="135" cy="122" r="33"/><circle cx="135" cy="122" r="16" stroke="#c4162f"/></g></svg>
 <h1>¿A quién le regalas?</h1>
 <p>Toca tu nombre, pon tu código y gira la ruleta. Nadie más verá quién te tocó.</p></header>
-<nav class="nav" aria-label="Apartados"><a href="#intercambio">Intercambio</a><a href="#lugares">Lugares</a><a href="#decidir">Decidir</a><a href="#comprar">Comprar</a><a href="#llevar">Llevar</a><a href="#horario">Horario</a><a href="#cooperar">Cooperación</a></nav>
+<nav class="nav" aria-label="Apartados"><a href="#intercambio">Intercambio</a><a href="#lugares">Lugares</a><a href="#decidir">Decidir</a><a href="#comprar">Comprar</a><a href="#llevar">Llevar</a><a href="#tareas">Tareas</a><a href="#horario">Horario</a><a href="#cooperar">Cooperación</a></nav>
 <style>
 main{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:820px;margin:0 auto;padding:26px 16px 12px}
 main button,.extra{flex:0 1 calc(50% - 8px);max-width:230px;height:112px;border:0;color:var(--tinta);position:relative;padding:22px 8px 0;text-align:center;background:linear-gradient(#fffaf0 0 49%,#e6d6c4 49% 51%,#fff3dc 51%);box-shadow:6px 7px 0 var(--hondo);transition:transform .15s}
@@ -49,7 +49,7 @@ footer{text-align:center;padding:30px 16px 40px;font-weight:700}
 .nav a{flex:none;color:#fff;font-weight:800;text-decoration:none;border:2px solid #f7c948;padding:9px 14px;min-height:44px}
 .b{padding:44px max(16px,calc(50vw - 480px));background:var(--papel);color:var(--tinta);scroll-margin-top:0}
 .b.sol{background:#b3152b;color:#fff}.sol .yo form,.sol .dec>div{color:var(--tinta)}
-.sol .cosa{border-color:#ffffff55}.sol .cosa b{color:var(--sol)}.sol .cosa s{opacity:.85}.sol .ap2:not(.quita){background:var(--sol);color:var(--tinta)}.b.sol .li :focus-visible{outline-color:var(--sol)}
+.sol .li label{border-color:#ffffff55}.sol .cosa{border-color:#ffffff55}.sol .cosa b{color:var(--sol)}.sol .cosa s{opacity:.85}.sol .ap2:not(.quita){background:var(--sol);color:var(--tinta)}.b.sol .li :focus-visible{outline-color:var(--sol)}
 .luces{display:block;width:100%;height:46px;margin-top:14px;background:var(--pino)}.luces circle{animation:brilla 2.4s ease-in-out infinite}.luces circle:nth-of-type(even){animation-delay:1.2s}@keyframes brilla{50%{opacity:.35}}
 .nieve{position:absolute;inset:0 0 auto;height:820px;overflow:hidden;pointer-events:none}.nieve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:cae linear infinite}@keyframes cae{to{transform:translate(26px,840px)}}
 header,.nav,main{position:relative}.b.noche{background:var(--tinta);color:#fff}.b.agua{background:#14694c;color:#fff}
@@ -100,10 +100,11 @@ header,.nav,main{position:relative}.b.noche{background:var(--tinta);color:#fff}.
 <section class="b" id="lugares"><h2>Lugares</h2><p>Para 5 personas en domingo. Antes de ir, llamen y pregunten si dejan meter carbón, alcohol y piñata.</p><div class="lug" id="lug"></div></section>
 <section class="b sol" id="decidir"><h2>Hay que decidir hoy</h2><p>Escribe qué propones en cada punto. Todos ven lo que puso cada quien.</p>
 <div class="yo"></div><p class="estado" id="pestado" role="status">Cargando propuestas…</p><div class="dec" id="dec"></div></section>
-<section class="b" id="comprar"><h2>Qué comprar</h2><p>Cantidades para 5. Apúntate con lo que vas a llevar. Todos ven quién lleva cada cosa.</p>
+<section class="b" id="comprar"><h2>Qué comprar</h2><p>Cantidades para 5. Apúntate con lo que vas a llevar. Todos ven quién lleva cada cosa. Lo que no se haya apartado, falta.</p>
 <div class="yo"></div><p class="estado" id="estado" role="status">Cargando la lista…</p><ul class="li" id="L-comprar"></ul></section>
 <section class="b sol" id="llevar"><h2>Qué llevar de casa</h2><p>También se apunta uno por cosa.</p><ul class="li" id="L-llevar"></ul></section>
-<section class="b" id="suyo"><h2>Cada quien lo suyo</h2><p>Esto lo llevan todos. Se palomea solo en tu celular.</p><ul class="li" data-l="suyo"></ul></section>
+<section class="b" id="tareas"><h2>Quién hace qué</h2><p>Apúntate con lo que te toca hacer.</p><ul class="li" id="L-tareas"></ul></section>
+<section class="b sol" id="suyo"><h2>Cada quien lo suyo</h2><p>Esto lo llevan todos. Se palomea solo en tu celular.</p><ul class="li" data-l="suyo"></ul></section>
 <section class="b noche" id="horario"><h2>Horario del domingo</h2><p>La carne viaja en la hielera, con hielo.</p><ol class="hor" id="hor"></ol></section>
 <section class="b agua" id="cooperar"><h2>Cuánto pone cada quien</h2><p>Aproximado: entrada más $280 a $350 de comida y piñata. Falta sumar regalo, gasolina y renta de mesa.</p><ul class="coo" id="coo"></ul></section>
 <footer>Intercambio del domingo 27 de diciembre. ¡No le digas a nadie!</footer>
@@ -176,7 +177,7 @@ const ve=k=>{const n=t.children.length;t.scrollTo({left:((pos()+k+n)%n)*t.client
 c.querySelector('.ant').onclick=()=>ve(-1);c.querySelector('.sig').onclick=()=>ve(1);t.addEventListener('scroll',pinta,{passive:true});
 for(const m of [...t.children])m.onerror=()=>{m.remove();if(!t.children.length){c.nextElementSibling.remove();c.remove()}else pinta()};pinta()}
 $('coo').innerHTML=[...L].sort((a,b)=>(a[1]||999)-(b[1]||999)).map(l=>`<li><span>${l[0]}${l[1]?'':', más la entrada'}</span><b>$${l[1]+280} a $${l[1]+350}</b></li>`).join('');
-const T={suyo:['Traje de baño y toalla','Sandalias y suéter','Regalo envuelto','Efectivo']};
+const T={suyo:['Traje de baño y toalla','Sandalias y suéter','Regalo envuelto','Efectivo','Ya giré mi ruleta','Ya voté monto y tipo de regalo','Ya compré mi regalo','Ropa seca para cambiarse']};
 let hecho={};try{hecho=JSON.parse(localStorage.getItem('asada')||'{}')}catch{}
 for(const u of document.querySelectorAll('.li[data-l]'))u.innerHTML=T[u.dataset.l].map((x,i)=>{const k=u.dataset.l+i;return `<li><label><input type="checkbox" id="${k}"${hecho[k]?' checked':''}><span>${x}</span></label></li>`}).join('');
 document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;hecho[e.target.id]=e.target.checked;try{localStorage.setItem('asada',JSON.stringify(hecho))}catch{}});
@@ -190,14 +191,14 @@ if(soy)y.querySelector('button').onclick=()=>entra('','');
 else y.querySelector('form').onsubmit=e=>{e.preventDefault();const c=y.querySelector('input').value.trim(),n=Object.keys(DATOS).find(n=>abre(n,c));if(n){entra(n,c);y.querySelector('button').focus({preventScroll:true})}else{y.querySelector('form p').textContent='Ese código no existe. Revísalo.';y.querySelector('input').select()}}})}
 function aNombre(id){const y=document.querySelector('#'+id+' .yo');y.scrollIntoView({block:'center'});y.querySelector('input,button').focus({preventScroll:true})}
 function di(t){$('estado').textContent=t}
-function pinta(){if(!cosas)return;for(const l of ['comprar','llevar']){const u=$('L-'+l);const foco=document.activeElement?.dataset?.id;u.replaceChildren(...cosas.filter(c=>c.lista===l).map(c=>{
+function pinta(){if(!cosas)return;for(const l of ['comprar','llevar','tareas']){const u=$('L-'+l);const foco=document.activeElement?.dataset?.id;u.replaceChildren(...cosas.filter(c=>c.lista===l).map(c=>{
 const li=document.createElement('li'),t=document.createElement('span'),n=document.createElement(c.quien?'s':'span');li.className='cosa';n.textContent=c.nombre;t.append(n);
-if(c.quien){const b=document.createElement('b');b.textContent='Lo lleva '+ver(c.quien);t.append(b)}li.append(t);
-if(!c.quien||c.quien===soy){const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.className='ap2'+(c.quien?' quita':'');b.textContent=c.quien?'Quitarme':'Yo lo llevo';b.setAttribute('aria-label',b.textContent+': '+c.nombre);b.onclick=()=>apunta(c);li.append(b)}return li}));if(foco)u.querySelector(`[data-id="${foco}"]`)?.focus()}
+if(c.quien){const b=document.createElement('b');b.textContent=(c.lista==='tareas'?'Lo hace ':'Lo lleva ')+ver(c.quien);t.append(b)}li.append(t);
+if(!c.quien||c.quien===soy){const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.className='ap2'+(c.quien?' quita':'');b.textContent=c.quien?'Quitarme':c.lista==='tareas'?'Yo lo hago':'Yo lo llevo';b.setAttribute('aria-label',b.textContent+': '+c.nombre);b.onclick=()=>apunta(c);li.append(b)}return li}));if(foco)u.querySelector(`[data-id="${foco}"]`)?.focus()}
 const f=cosas.filter(c=>!c.quien).length;di(f?'Faltan '+f+' cosas por apuntar.':'¡Listo, ya está todo repartido!')}
 async function trae(){if(ocupado)return;try{const r=await fetch(API+'cosas?select=id,lista,nombre,quien&order=orden',{headers:H,cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!ocupado){cosas=d;pinta()}}catch{if(!cosas)di('No se pudo cargar la lista. Revisa tu internet y recarga.')}}
 async function apunta(c){if(!soy){di('Primero pon tu código aquí arriba.');aNombre('comprar');return}if(ocupado)return;ocupado=true;const poner=!c.quien;let aviso='';
-try{const r=await fetch(API+'rpc/apuntar',{method:'POST',headers:H,body:JSON.stringify({p_id:c.id,p_quien:soy,p_codigo:clave,p_poner:poner})});if(!r.ok)throw 0;const q=await r.json();if(poner&&q!==soy)aviso='Te ganaron: '+c.nombre+' ya lo lleva '+ver(q)+'.';c.quien=q;const v=cosas.find(x=>x.id===c.id);if(v)v.quien=q}catch{aviso='No se guardó. Revisa tu internet e intenta otra vez.'}
+try{const r=await fetch(API+'rpc/apuntar',{method:'POST',headers:H,body:JSON.stringify({p_id:c.id,p_quien:soy,p_codigo:clave,p_poner:poner})});if(!r.ok)throw 0;const q=await r.json();if(poner&&q!==soy)aviso='Te ganaron: '+c.nombre+(c.lista==='tareas'?' ya lo hace ':' ya lo lleva ')+ver(q)+'.';c.quien=q;const v=cosas.find(x=>x.id===c.id);if(v)v.quien=q}catch{aviso='No se guardó. Revisa tu internet e intenta otra vez.'}
 ocupado=false;pinta();if(aviso)di(aviso)}
 const OPC={monto:['$100','$150','$200','$300','$500'],tipo:['Botellas','Latas de alcohol','Peluche','Regalo según la persona','Libre']};let votos=null,votando=false;
 for(const k in OPC)$('V-'+k).innerHTML=OPC[k].map((o,i)=>`<button type="button" aria-pressed="false" data-k="${k}" data-i="${i}"><i style="width:0"></i><span><b>${o}</b><b class="n"></b></span><small></small></button>`).join('');
